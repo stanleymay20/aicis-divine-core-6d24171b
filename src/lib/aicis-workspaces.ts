@@ -74,6 +74,7 @@ export const AICIS_WORKSPACES: readonly AICISWorkspaceDefinition[] = [
       "/planetary-intelligence",
       "/planetary-graph",
       "/resolution",
+      "/geospatial-lab",
       "/deepdive",
       "/risk-ranking",
     ],
