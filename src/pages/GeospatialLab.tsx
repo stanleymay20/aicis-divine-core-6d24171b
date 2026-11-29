@@ -173,6 +173,22 @@ export default function GeospatialLab() {
     }
   };
 
+  const loadSyntheticExample = () => {
+    // Visibly synthetic offshore geometry for browser/visual acceptance.
+    // These are NOT sourced events, assets, exposure or evidence.
+    const demo = parseLocalGeoJSON({
+      type: "FeatureCollection",
+      features: [
+        { type: "Feature", properties: { name: "Synthetic point" }, geometry: { type: "Point", coordinates: [-27, 8] } },
+        { type: "Feature", properties: { name: "Synthetic route" }, geometry: { type: "LineString", coordinates: [[-30, 4], [-25, 8], [-22, 6]] } },
+        { type: "Feature", properties: { name: "Synthetic polygon" }, geometry: { type: "Polygon", coordinates: [[[-29, 3], [-27, 3], [-27, 5], [-29, 3]]] } },
+      ],
+    }) as LocalDataset;
+    setDataset({ ...demo, fileName: "Synthetic example — illustration only" });
+    setSelectedIndex(null);
+    setFileError(null);
+  };
+
   const clear = () => {
     setDataset(null);
     setSelectedIndex(null);
@@ -209,6 +225,7 @@ export default function GeospatialLab() {
             Select GeoJSON FeatureCollection (.geojson or .json, up to 1 MB)
           </label>
           <Input id="spatial-geojson-file" type="file" accept=".geojson,.json,application/geo+json,application/json" onChange={openFile} disabled={importing} aria-label="Import local GeoJSON" />
+          <Button size="sm" variant="secondary" className="w-full" onClick={loadSyntheticExample}>Preview synthetic shapes (not evidence)</Button>
           {fileError && <p role="alert" className="flex items-start gap-1 text-xs text-amber-400"><AlertTriangle className="h-4 w-4 shrink-0" /> {fileError}</p>}
           <div className="flex gap-2">
             <Button size="sm" variant="outline" disabled={!dataset} onClick={clear}><RotateCcw className="mr-1 h-3.5 w-3.5" /> Clear</Button>
