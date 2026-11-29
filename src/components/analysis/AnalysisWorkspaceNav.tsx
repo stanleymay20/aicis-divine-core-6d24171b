@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import {
   BrainCircuit,
   Globe2,
+  MapPinned,
   LayoutDashboard,
   Network,
   Search,
@@ -39,6 +40,12 @@ const modes = [
     path: "/resolution",
     aliases: [],
     icon: Globe2,
+  },
+  {
+    label: "Spatial Lab",
+    path: "/geospatial-lab",
+    aliases: [],
+    icon: MapPinned,
   },
 ] as const;
 
