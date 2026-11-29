@@ -53,7 +53,7 @@ test("rejects malformed, ambiguous or non-WGS84 geometry without partial accepta
     collection(point([0, 0, 12])), collection(point([0])),
     collection(line([[0, 0]])), collection(polygon([[[0, 0], [1, 0], [1, 1]]])),
     collection({ type: "Feature", geometry: { type: "GeometryCollection", geometries: [] }, properties: null }),
-    { ...collection(point([0, 0])), crs: { type: "name", properties: { name: "EPSG:3857" } },
+    { ...collection(point([0, 0])), crs: { type: "name", properties: { name: "EPSG:3857" } } },
     collection({ type: "Feature", geometry: { type: "MultiPolygon", coordinates: [] }, properties: null }),
   ];
   for (const candidate of invalid) assert.throws(() => parseLocalGeoJSON(candidate));
