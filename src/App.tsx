@@ -38,6 +38,7 @@ const GovernanceHub = lazy(() => import("./pages/GovernanceHub"));
 const AdminDashboard = lazy(() => import("./pages/AdminDashboard"));
 const CountryDeepDivePage = lazy(() => import("./pages/CountryDeepDivePage"));
 const ResolutionExplorer = lazy(() => import("./pages/ResolutionExplorer"));
+const GeospatialLab = lazy(() => import("./pages/GeospatialLab"));
 const Watchlist = lazy(() => import("./pages/Watchlist"));
 const LearningIntelligence = lazy(() => import("./pages/LearningIntelligence"));
 const RiskAtlasPage = lazy(() => import("./pages/RiskAtlasPage"));
@@ -192,6 +193,7 @@ const App = () => (
                 <Route path="/admin" element={<Protected role="admin"><AdminDashboard /></Protected>} />
                 <Route path="/deepdive/:iso3" element={<Protected><CountryDeepDivePage /></Protected>} />
                 <Route path="/resolution" element={<Protected><ResolutionExplorer /></Protected>} />
+                <Route path="/geospatial-lab" element={<Shell><GeospatialLab /></Shell>} />
                 <Route path="/watchlist" element={<Protected><Watchlist /></Protected>} />
                 <Route path="/learning" element={<Protected><LearningIntelligence /></Protected>} />
                 <Route path="/risk-atlas" element={<Shell><RiskAtlasPage /></Shell>} />
