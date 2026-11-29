@@ -12,6 +12,8 @@ If a task touches country comparisons, market potential, international trade, ex
 
 When a task touches Resolution Explorer country/region routing, dated country snapshots, Brief/Situation geography badges, or the `enrich-global-signals` worker, read `docs/RESOLUTION_NAVIGATION_ENRICHMENT_V1.md` first. Do not promote free-text regions to verified IDs, treat missing country snapshots as zero risk, or raise enrichment concurrency without conditional-claim and failure-isolation proofs.
 
+If a task touches browser GIS, analyst-uploaded GeoJSON, Spatial Lab, MapLibre local layers or new geospatial integrations, read `docs/GEOSPATIAL_LAB_LOCAL_V1.md` before changing behavior. Treat local geometry as unverified, avoid third-party tile requests in the local workbench, and do not infer location provenance or Scenario/Situation linkage from file coordinates. Do not copy GeoLibre source or add a new GIS service without separate review.
+
 Do not restart or scaffold a parallel AICIS implementation. Reverse-engineer the existing system first and preserve working contracts.
 
 The product north star is:
